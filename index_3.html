@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KURO STUDIO | AI導入支援・ホームページ制作</title>
+<meta name="description" content="中小企業・工務店・美容院・飲食店向けのホームページ制作・AI導入支援・SNS運用・LINE自動化。売上につながるWebを、シンプルに。">
+<meta name="keywords" content="ホームページ制作,AI導入,中小企業,工務店,美容院,飲食店,SNS運用,LINE自動化">
+<meta property="og:title" content="KURO STUDIO | AI導入支援・ホームページ制作">
+<meta property="og:description" content="売上につながるWebを、シンプルに。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --white: #f5f5f5;
+  --gray-100: #eeeeee;
+  --gray-200: #cccccc;
+  --gray-400: #aaaaaa;
+  --gray-600: #666666;
+  --gray-800: #1a1a1a;
+  --gray-900: #111111;
+  --line-green: #00B900;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-en: 'Inter', sans-serif;
+  --font-ja: 'Noto Sans JP', sans-serif;
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black); color: var(--white);
+  font-family: var(--font-ja); font-weight: 300;
+  line-height: 1.8; overflow-x: hidden; cursor: none;
+}
+/* CURSOR */
+#cursor {
+  width: 10px; height: 10px; background: var(--white);
+  border-radius: 50%; position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width 0.3s var(--ease), height 0.3s var(--ease);
+  mix-blend-mode: difference;
+}
+#cursor.expand { width: 40px; height: 40px; }
+@media(hover:none){ #cursor{display:none;} body{cursor:auto;} }
+
+/* NAV */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  padding: 1.1rem 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(8,8,8,0.82); backdrop-filter: blur(24px);
+  border-bottom: 0.5px solid rgba(255,255,255,0.06);
+  transition: background 0.4s var(--ease);
+}
+.nav-logo { font-family:var(--font-display); font-size:1.6rem; letter-spacing:0.12em; color:var(--white); text-decoration:none; }
+.nav-links { display:flex; gap:2.2rem; list-style:none; }
+.nav-links a { color:var(--gray-400); text-decoration:none; font-size:0.75rem; letter-spacing:0.08em; transition:color 0.3s; }
+.nav-links a:hover { color:var(--white); }
+.nav-right { display:flex; align-items:center; gap:1rem; }
+.nav-line {
+  display:flex; align-items:center; gap:0.5rem;
+  background:var(--line-green); color:white;
+  padding:0.5rem 1.1rem; border-radius:2rem;
+  font-size:0.72rem; font-weight:500; text-decoration:none;
+  transition:opacity 0.3s, transform 0.3s; letter-spacing:0.03em;
+}
+.nav-line:hover { opacity:0.85; transform:translateY(-1px); }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+.hamburger span { display:block; width:22px; height:1px; background:var(--white); transition:all 0.4s var(--ease); }
+.hamburger.open span:nth-child(1) { transform:translateY(6px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform:translateY(-6px) rotate(-45deg); }
+.mobile-nav {
+  display:none; position:fixed; inset:0; z-index:998;
+  background:var(--black); padding:6rem 2rem 3rem; flex-direction:column;
+}
+.mobile-nav.open { display:flex; }
+.mobile-nav a {
+  color:var(--white); text-decoration:none;
+  font-family:var(--font-display); font-size:3.5rem;
+  letter-spacing:0.06em; line-height:1.2;
+  border-bottom:0.5px solid rgba(255,255,255,0.08);
+  padding:1rem 0; transition:color 0.3s;
+}
+.mobile-nav a:hover { color:var(--gray-400); }
+.mobile-nav .m-line {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  background:var(--line-green); color:white;
+  padding:1rem 2rem; border-radius:3rem;
+  font-family:var(--font-ja); font-size:0.9rem;
+  font-weight:500; text-decoration:none; margin-top:2rem; width:fit-content;
+}
+
+/* HERO */
+#hero {
+  min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end;
+  padding:0 2rem 4rem; position:relative; overflow:hidden; max-width:100%; margin:0;
+}
+.hero-noise {
+  position:absolute; inset:0; pointer-events:none; opacity:0.4;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+.hero-eyebrow {
+  display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem;
+  opacity:0; animation:fadeUp 1s 0.3s forwards;
+}
+.hero-eyebrow-line { width:32px; height:0.5px; background:var(--gray-600); }
+.hero-eyebrow-text { font-family:var(--font-en); font-size:0.65rem; letter-spacing:0.25em; color:var(--gray-600); }
+.hero-h1 {
+  font-family:var(--font-display);
+  font-size:clamp(5rem,18vw,14rem);
+  line-height:0.85; letter-spacing:0.02em;
+  opacity:0; animation:fadeUp 1s 0.5s forwards;
+}
+.hero-h1 .outline { color:transparent; -webkit-text-stroke:1.5px rgba(255,255,255,0.55); }
+.hero-h1 .filled { color:var(--white); }
+.hero-sub-row {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  margin-top:2.5rem; gap:2rem; flex-wrap:wrap;
+  opacity:0; animation:fadeUp 1s 0.7s forwards;
+}
+.hero-desc { max-width:420px; font-size:0.88rem; color:var(--gray-400); line-height:2; }
+.hero-btns { display:flex; flex-direction:column; gap:0.8rem; align-items:flex-end; }
+.btn-white {
+  background:var(--white); color:var(--black);
+  padding:1rem 2.2rem; border-radius:3rem;
+  font-size:0.82rem; font-weight:500; text-decoration:none;
+  letter-spacing:0.04em; transition:all 0.3s var(--ease); display:inline-block; white-space:nowrap;
+}
+.btn-white:hover { background:var(--gray-100); transform:translateY(-2px); }
+.btn-line {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  background:var(--line-green); color:white;
+  padding:1rem 2.2rem; border-radius:3rem;
+  font-size:0.82rem; font-weight:500; text-decoration:none;
+  letter-spacing:0.04em; transition:all 0.3s var(--ease); white-space:nowrap;
+}
+.btn-line:hover { opacity:0.85; transform:translateY(-2px); }
+.scroll-ind {
+  position:absolute; bottom:2rem; right:2rem;
+  display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+  opacity:0; animation:fadeIn 1s 1.5s forwards;
+}
+.scroll-bar { width:0.5px; height:60px; background:rgba(255,255,255,0.1); position:relative; overflow:hidden; }
+.scroll-bar::after {
+  content:''; position:absolute; top:-100%; left:0; width:100%; height:100%;
+  background:rgba(255,255,255,0.5); animation:scrollDown 2s 2s infinite;
+}
+.scroll-txt { font-family:var(--font-en); font-size:0.55rem; letter-spacing:0.2em; color:var(--gray-600); writing-mode:vertical-rl; }
+
+/* TICKER */
+.ticker { overflow:hidden; padding:0.9rem 0; border-top:0.5px solid rgba(255,255,255,0.07); border-bottom:0.5px solid rgba(255,255,255,0.07); background:rgba(255,255,255,0.015); }
+.ticker-track { display:flex; animation:ticker 25s linear infinite; will-change:transform; }
+.ticker-word { font-family:var(--font-display); font-size:1rem; letter-spacing:0.12em; color:rgba(255,255,255,0.4); padding:0 2rem; white-space:nowrap; flex-shrink:0; }
+.ticker-dot { color:rgba(255,255,255,0.45); font-size:0.5rem; flex-shrink:0; }
+
+/* SECTION */
+.sec { padding:8rem 2rem; max-width:1140px; margin:0 auto; }
+.label {
+  font-family:var(--font-en); font-size:0.6rem; letter-spacing:0.3em; color:var(--gray-600);
+  display:flex; align-items:center; gap:1rem; margin-bottom:2rem;
+}
+.label::after { content:''; flex:0 0 40px; height:0.5px; background:var(--gray-600); }
+.h2 { font-family:var(--font-display); font-size:clamp(3rem,8vw,6rem); line-height:0.9; letter-spacing:0.04em; margin-bottom:2rem; }
+.h2 .dim { color:rgba(255,255,255,0.55); }
+.rule { width:100%; height:0.5px; background:rgba(255,255,255,0.07); }
+
+/* INTRO BAND */
+.intro-band { display:grid; grid-template-columns:1fr 0.5px 1fr 0.5px 1fr; }
+.intro-col { padding:3.5rem 2.5rem; display:flex; flex-direction:column; justify-content:space-between; min-height:200px; }
+.intro-div { background:rgba(255,255,255,0.07); }
+.intro-num { font-family:var(--font-display); font-size:4rem; letter-spacing:-0.02em; color:rgba(255,255,255,0.2); line-height:1; }
+.intro-stat-n { font-family:var(--font-display); font-size:3.5rem; letter-spacing:-0.02em; color:var(--white); line-height:1; }
+.intro-stat-l { font-size:0.75rem; color:var(--gray-600); margin-top:0.5rem; letter-spacing:0.05em; }
+.intro-txt { font-size:0.8rem; color:var(--gray-400); line-height:1.9; margin-top:auto; }
+
+/* MARQUEE */
+.marquee-sec { overflow:hidden; padding:4rem 0; border-top:0.5px solid rgba(255,255,255,0.05); border-bottom:0.5px solid rgba(255,255,255,0.05); }
+.marquee-track { display:flex; white-space:nowrap; animation:marquee 18s linear infinite; }
+.marquee-track.rev { animation-direction:reverse; animation-duration:22s; }
+.m-word { font-family:var(--font-display); font-size:clamp(4rem,10vw,7rem); letter-spacing:0.04em; padding:0 1.5rem; color:transparent; -webkit-text-stroke:1px rgba(255,255,255,0.3); }
+.m-word.fill { color:rgba(255,255,255,0.12); -webkit-text-stroke:none; }
+
+/* SERVICES */
+.svc-grid { display:grid; grid-template-columns:repeat(2,1fr); border:0.5px solid rgba(255,255,255,0.07); margin-top:4rem; }
+.svc-card {
+  padding:3rem 2.5rem; border-right:0.5px solid rgba(255,255,255,0.07);
+  border-bottom:0.5px solid rgba(255,255,255,0.07);
+  position:relative; overflow:hidden; transition:background 0.4s var(--ease);
+}
+.svc-card:nth-child(even) { border-right:none; }
+.svc-card:nth-child(3),.svc-card:nth-child(4) { border-bottom:none; }
+.svc-card::before { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.025); opacity:0; transition:opacity 0.3s; }
+.svc-card:hover::before { opacity:1; }
+.svc-glyph { font-family:var(--font-display); font-size:5rem; color:rgba(255,255,255,0.25); line-height:1; margin-bottom:1.5rem; letter-spacing:-0.02em; transition:color 0.4s; }
+.svc-card:hover .svc-glyph { color:rgba(255,255,255,0.5); }
+.svc-n { font-family:var(--font-en); font-size:0.58rem; letter-spacing:0.25em; color:var(--gray-600); margin-bottom:1rem; display:block; }
+.svc-title { font-size:1.3rem; font-weight:500; margin-bottom:0.7rem; letter-spacing:-0.01em; }
+.svc-desc { font-size:0.8rem; color:var(--gray-400); line-height:1.95; }
+.svc-price { display:inline-block; margin-top:1.5rem; font-family:var(--font-en); font-size:0.62rem; letter-spacing:0.1em; color:var(--gray-600); border:0.5px solid rgba(255,255,255,0.08); padding:0.3rem 0.9rem; border-radius:2rem; }
+.svc-arrow { position:absolute; bottom:2rem; right:2rem; font-size:1rem; color:rgba(255,255,255,0.15); transition:all 0.3s var(--ease); }
+.svc-card:hover .svc-arrow { color:var(--white); transform:translate(3px,-3px); }
+
+/* FEAT STRIP */
+.feat-strip { display:grid; grid-template-columns:repeat(4,1fr); border-top:0.5px solid rgba(255,255,255,0.07); border-bottom:0.5px solid rgba(255,255,255,0.07); margin-top:0; }
+.feat-item { padding:2.5rem 2rem; border-right:0.5px solid rgba(255,255,255,0.07); }
+.feat-item:last-child { border-right:none; }
+.feat-icon { font-size:1.5rem; margin-bottom:1rem; opacity:0.6; }
+.feat-t { font-size:0.88rem; font-weight:500; margin-bottom:0.4rem; }
+.feat-d { font-size:0.75rem; color:var(--gray-600); line-height:1.8; }
+
+/* LINE SECTION */
+.line-sec { background:#0a1a0a; border-top:0.5px solid rgba(0,185,0,0.15); border-bottom:0.5px solid rgba(0,185,0,0.15); padding:7rem 2rem; }
+.line-inner { max-width:1140px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+.line-badge { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(0,185,0,0.1); border:0.5px solid rgba(0,185,0,0.3); border-radius:2rem; padding:0.4rem 1rem; font-size:0.7rem; color:#00B900; letter-spacing:0.08em; margin-bottom:1.5rem; }
+.line-title { font-family:var(--font-display); font-size:clamp(2.5rem,6vw,4.5rem); line-height:0.9; letter-spacing:0.04em; color:var(--white); margin-bottom:1.5rem; }
+.line-desc { font-size:0.85rem; color:var(--gray-400); line-height:2; margin-bottom:2.5rem; }
+.btn-line-big {
+  display:inline-flex; align-items:center; gap:0.8rem;
+  background:var(--line-green); color:white;
+  padding:1.1rem 2.5rem; border-radius:3rem;
+  font-size:0.88rem; font-weight:500; text-decoration:none;
+  letter-spacing:0.05em; transition:all 0.3s var(--ease);
+}
+.btn-line-big:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,185,0,0.25); }
+.line-feats { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; }
+.line-feat { display:flex; align-items:flex-start; gap:1rem; padding:1rem 1.2rem; border:0.5px solid rgba(0,185,0,0.12); border-radius:8px; background:rgba(0,185,0,0.03); }
+.lf-icon { font-size:1.2rem; flex-shrink:0; }
+.lf-t { font-size:0.82rem; font-weight:500; margin-bottom:0.2rem; }
+.lf-d { font-size:0.72rem; color:var(--gray-400); line-height:1.7; }
+.line-visual { display:flex; align-items:center; justify-content:center; height:320px; position:relative; }
+.phone-mock { width:180px; height:300px; background:var(--gray-900); border-radius:24px; border:0.5px solid rgba(255,255,255,0.08); overflow:hidden; box-shadow:0 40px 80px rgba(0,0,0,0.6); }
+.phone-hdr { background:#00B900; padding:1rem 1.2rem 0.8rem; display:flex; align-items:center; gap:0.6rem; }
+.phone-ico { width:28px; height:28px; background:white; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.phone-nm { font-size:0.7rem; font-weight:500; color:white; }
+.msgs { padding:0.8rem; display:flex; flex-direction:column; gap:0.5rem; }
+.msg { background:white; color:#111; font-size:0.55rem; border-radius:0 8px 8px 8px; padding:0.5rem 0.7rem; max-width:80%; line-height:1.5; opacity:0; animation:popIn 0.5s var(--ease) forwards; }
+.msg:nth-child(1){animation-delay:0.5s;} .msg:nth-child(2){animation-delay:1s;} .msg:nth-child(3){animation-delay:1.5s;}
+.msg-out { background:#00B900; color:white; font-size:0.55rem; border-radius:8px 0 8px 8px; padding:0.5rem 0.7rem; max-width:80%; line-height:1.5; align-self:flex-end; opacity:0; animation:popIn 0.5s var(--ease) 2s forwards; }
+
+/* FLOW */
+.flow-list { margin-top:4rem; }
+.flow-item { display:grid; grid-template-columns:60px 1fr auto; gap:2rem; padding:2.5rem 0; border-bottom:0.5px solid rgba(255,255,255,0.06); align-items:start; position:relative; }
+.flow-n { font-family:var(--font-display); font-size:3rem; color:rgba(255,255,255,0.25); line-height:1; transition:color 0.3s; }
+.flow-item:hover .flow-n { color:rgba(255,255,255,0.5); }
+.flow-title { font-size:1.1rem; font-weight:500; margin-bottom:0.5rem; }
+.flow-desc { font-size:0.8rem; color:var(--gray-400); line-height:1.95; max-width:560px; }
+.flow-dur { font-family:var(--font-en); font-size:0.6rem; letter-spacing:0.12em; color:var(--gray-600); white-space:nowrap; padding-top:0.4rem; }
+
+/* CTA BAND */
+.cta-band { background:var(--white); color:var(--black); padding:8rem 2rem; text-align:center; position:relative; overflow:hidden; }
+.cta-band::before { content:'FREE'; position:absolute; font-family:var(--font-display); font-size:20rem; color:rgba(0,0,0,0.04); top:50%; left:50%; transform:translate(-50%,-50%); white-space:nowrap; pointer-events:none; letter-spacing:-0.04em; }
+.cta-inner { position:relative; max-width:700px; margin:0 auto; }
+.cta-ey { font-family:var(--font-en); font-size:0.6rem; letter-spacing:0.3em; color:#999; margin-bottom:1.5rem; }
+.cta-h2 { font-family:var(--font-display); font-size:clamp(2.5rem,7vw,5.5rem); line-height:0.9; letter-spacing:0.04em; color:var(--black); margin-bottom:1.5rem; }
+.cta-sub { font-size:0.85rem; color:#666; line-height:2; margin-bottom:3rem; }
+.cta-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+.btn-dark { background:var(--black); color:var(--white); padding:1.1rem 2.4rem; border-radius:3rem; font-size:0.82rem; font-weight:500; text-decoration:none; letter-spacing:0.04em; transition:all 0.3s var(--ease); display:inline-block; }
+.btn-dark:hover { background:#222; transform:translateY(-2px); }
+.btn-line-cta { display:inline-flex; align-items:center; gap:0.6rem; background:var(--line-green); color:white; padding:1.1rem 2.4rem; border-radius:3rem; font-size:0.82rem; font-weight:500; text-decoration:none; letter-spacing:0.04em; transition:all 0.3s var(--ease); }
+.btn-line-cta:hover { opacity:0.85; transform:translateY(-2px); }
+
+/* FAQ */
+.faq-list { margin-top:4rem; }
+.faq-item { border-bottom:0.5px solid rgba(255,255,255,0.06); }
+.faq-q { width:100%; background:none; border:none; color:var(--white); text-align:left; padding:1.8rem 0; font-size:0.9rem; font-family:var(--font-ja); font-weight:400; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:1rem; letter-spacing:0.02em; transition:color 0.3s; }
+.faq-q:hover { color:var(--gray-400); }
+.faq-plus { width:24px; height:24px; flex-shrink:0; border:0.5px solid rgba(255,255,255,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--gray-600); transition:transform 0.4s var(--ease), border-color 0.3s, color 0.3s; line-height:1; }
+.faq-item.open .faq-plus { transform:rotate(45deg); border-color:var(--white); color:var(--white); }
+.faq-a { overflow:hidden; max-height:0; transition:max-height 0.5s var(--ease); }
+.faq-item.open .faq-a { max-height:400px; }
+.faq-a-in { padding:0 0 2rem; font-size:0.82rem; color:var(--gray-400); line-height:2; }
+
+/* CONTACT */
+.contact-grid { display:grid; grid-template-columns:1fr 1.6fr; gap:6rem; margin-top:4rem; align-items:start; }
+.c-block { margin-bottom:2rem; }
+.c-lbl { font-family:var(--font-en); font-size:0.58rem; letter-spacing:0.25em; color:var(--gray-600); display:block; margin-bottom:0.4rem; }
+.c-val { font-size:0.85rem; color:var(--gray-400); line-height:1.7; }
+.ch-list { display:flex; flex-direction:column; gap:0.8rem; margin-top:2rem; }
+.ch-btn { display:flex; align-items:center; gap:1rem; padding:1rem 1.2rem; border:0.5px solid rgba(255,255,255,0.08); border-radius:8px; text-decoration:none; color:var(--white); transition:all 0.3s var(--ease); font-size:0.82rem; }
+.ch-btn:hover { border-color:rgba(255,255,255,0.2); background:rgba(255,255,255,0.02); }
+.ch-btn.line-ch { border-color:rgba(0,185,0,0.2); }
+.ch-btn.line-ch:hover { border-color:var(--line-green); background:rgba(0,185,0,0.04); }
+.ch-icon { font-size:1.2rem; }
+.ch-lbl { font-size:0.72rem; color:var(--gray-600); }
+.form-group { margin-bottom:1.4rem; }
+.form-label { display:block; font-size:0.7rem; color:var(--gray-600); margin-bottom:0.5rem; letter-spacing:0.06em; }
+.fi, .fs, .ft {
+  width:100%; background:rgba(255,255,255,0.03); border:0.5px solid rgba(255,255,255,0.1);
+  color:var(--white); padding:0.85rem 1rem; font-size:0.85rem; font-family:var(--font-ja);
+  border-radius:6px; outline:none; transition:border-color 0.3s; -webkit-appearance:none;
+}
+.fi:focus,.fs:focus,.ft:focus { border-color:rgba(255,255,255,0.35); }
+.fi::placeholder,.ft::placeholder { color:var(--gray-600); }
+.fs option { background:var(--gray-800); }
+.ft { resize:vertical; min-height:120px; }
+.form-submit { width:100%; background:var(--white); color:var(--black); border:none; padding:1.1rem; font-size:0.88rem; font-weight:500; font-family:var(--font-ja); border-radius:3rem; cursor:pointer; letter-spacing:0.05em; transition:all 0.3s var(--ease); margin-top:0.4rem; }
+.form-submit:hover { background:var(--gray-100); transform:translateY(-2px); }
+
+/* FOOTER */
+footer { padding:5rem 2rem 2.5rem; border-top:0.5px solid rgba(255,255,255,0.06); }
+.footer-in { max-width:1140px; margin:0 auto; }
+.foot-logo { font-family:var(--font-display); font-size:4rem; letter-spacing:0.06em; color:rgba(255,255,255,0.06); display:block; margin-bottom:3rem; line-height:1; }
+.foot-top { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:3rem; margin-bottom:4rem; }
+.foot-tagline { font-size:0.78rem; color:var(--gray-600); line-height:1.9; }
+.foot-col-t { font-family:var(--font-en); font-size:0.58rem; letter-spacing:0.22em; color:var(--gray-600); display:block; margin-bottom:1.2rem; }
+.foot-links { list-style:none; display:flex; flex-direction:column; gap:0.65rem; }
+.foot-links a { color:var(--gray-600); text-decoration:none; font-size:0.8rem; transition:color 0.3s; }
+.foot-links a:hover { color:var(--white); }
+.social-links { display:flex; flex-direction:column; gap:0.8rem; }
+.social-link { display:flex; align-items:center; gap:0.7rem; color:var(--gray-600); text-decoration:none; font-size:0.75rem; transition:color 0.3s; }
+.social-link:hover { color:var(--white); }
+.foot-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:2rem; border-top:0.5px solid rgba(255,255,255,0.05); flex-wrap:wrap; gap:1rem; }
+.foot-copy { font-family:var(--font-en); font-size:0.6rem; color:rgba(255,255,255,0.2); letter-spacing:0.05em; }
+.foot-legal { display:flex; gap:1.5rem; }
+.foot-legal a { font-family:var(--font-en); font-size:0.58rem; color:rgba(255,255,255,0.2); text-decoration:none; letter-spacing:0.05em; transition:color 0.3s; }
+.foot-legal a:hover { color:var(--gray-400); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(32px);} to{opacity:1;transform:none;} }
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+@keyframes ticker { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+@keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+@keyframes scrollDown { 0%{top:-100%;} 100%{top:200%;} }
+@keyframes popIn { from{opacity:0;transform:scale(0.8) translateY(8px);} to{opacity:1;transform:none;} }
+.reveal { opacity:0; transform:translateY(22px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+.reveal.vis { opacity:1; transform:none; }
+.d1{transition-delay:0.1s;} .d2{transition-delay:0.2s;} .d3{transition-delay:0.3s;}
+
+/* MOBILE */
+@media(max-width:900px){
+  .intro-band{grid-template-columns:1fr;} .intro-div{display:none;}
+  .feat-strip{grid-template-columns:repeat(2,1fr);}
+  .feat-item:nth-child(2){border-right:none;} .feat-item:nth-child(3){border-right:0.5px solid rgba(255,255,255,0.07);}
+  .line-inner{grid-template-columns:1fr;gap:3rem;} .line-visual{display:none;}
+  .foot-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:680px){
+  /* NAV */
+  nav{padding:0.9rem 1.2rem;}
+  .nav-links{display:none;}
+  .nav-line{display:none;}
+  .hamburger{display:flex;}
+
+  /* HERO */
+  #hero{padding:0 1.2rem 5rem;}
+  .hero-h1{font-size:clamp(4rem,22vw,6rem);}
+  .hero-sub-row{flex-direction:column;gap:1.5rem;margin-top:1.8rem;}
+  .hero-desc{font-size:0.85rem;max-width:100%;}
+  .hero-btns{flex-direction:column;align-items:stretch;width:100%;}
+  .btn-line,.btn-white{text-align:center;justify-content:center;padding:1rem 1.5rem;font-size:0.85rem;}
+  .scroll-ind{display:none;}
+
+  /* SECTIONS */
+  .sec{padding:4rem 1.2rem;}
+  .h2{font-size:clamp(2.5rem,14vw,4rem);margin-bottom:1.2rem;}
+  .label{font-size:0.58rem;margin-bottom:1.2rem;}
+
+  /* INTRO BAND */
+  .intro-col{padding:2rem 1.5rem;min-height:auto;}
+  .intro-stat-n{font-size:2.8rem;}
+  .intro-num{font-size:2.5rem;}
+
+  /* MARQUEE */
+  .marquee-sec{padding:2rem 0;}
+  .m-word{font-size:clamp(2.5rem,10vw,4rem);padding:0 1rem;}
+
+  /* TICKER */
+  .ticker-word{font-size:0.85rem;padding:0 1.2rem;}
+
+  /* SERVICES */
+  .svc-grid{grid-template-columns:1fr;border:none;gap:0;}
+  .svc-card{
+    border:none !important;
+    border-bottom:0.5px solid rgba(255,255,255,0.07) !important;
+    padding:2rem 1.5rem;
+  }
+  .svc-card:last-child{border-bottom:none !important;}
+  .svc-glyph{font-size:3.5rem;margin-bottom:1rem;}
+  .svc-title{font-size:1.15rem;}
+  .svc-desc{font-size:0.82rem;}
+  .svc-arrow{display:none;}
+
+  /* FEAT STRIP */
+  .feat-strip{grid-template-columns:1fr;border-bottom:0.5px solid rgba(255,255,255,0.07);}
+  .feat-item{border-right:none !important;padding:1.5rem 1.5rem;}
+
+  /* LINE SECTION */
+  .line-sec{padding:4rem 1.2rem;}
+  .line-title{font-size:clamp(2.2rem,12vw,3.5rem);}
+  .line-desc{font-size:0.82rem;}
+  .btn-line-big{padding:1rem 2rem;font-size:0.85rem;width:100%;justify-content:center;}
+  .line-feats{gap:0.7rem;}
+  .line-feat{padding:0.8rem 1rem;}
+  .lf-t{font-size:0.8rem;}
+  .lf-d{font-size:0.7rem;}
+
+  /* FLOW */
+  .flow-item{grid-template-columns:44px 1fr;gap:0.8rem;padding:1.8rem 0;}
+  .flow-n{font-size:2rem;}
+  .flow-title{font-size:1rem;}
+  .flow-desc{font-size:0.8rem;}
+  .flow-dur{display:none;}
+
+  /* CTA BAND */
+  .cta-band{padding:5rem 1.2rem;}
+  .cta-band::before{font-size:8rem;}
+  .cta-h2{font-size:clamp(2.2rem,12vw,3.5rem);}
+  .cta-sub{font-size:0.82rem;}
+  .cta-btns{flex-direction:column;align-items:stretch;}
+  .btn-line-cta,.btn-dark{text-align:center;justify-content:center;padding:1rem 1.5rem;}
+
+  /* FAQ */
+  .faq-q{font-size:0.85rem;padding:1.4rem 0;}
+
+  /* CONTACT */
+  .contact-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .c-val{font-size:0.82rem;}
+  .ch-btn{padding:0.9rem 1rem;}
+
+  /* FOOTER */
+  .foot-top{grid-template-columns:1fr;gap:2rem;}
+  .foot-bottom{flex-direction:column;text-align:center;gap:0.8rem;}
+  .foot-logo{font-size:2rem;margin-bottom:2rem;}
+  .foot-tagline{font-size:0.75rem;}
+
+  /* FIXED LINE BTN on mobile */
+  .mobile-line-fab{display:flex;}
+}
+
+/* ===== MOBILE COLOR OVERRIDES ===== */
+@media(max-width:680px){
+  /* 背景を少し明るく */
+  body { background: #111111; }
+
+  /* 全ての薄い文字を白に近づける */
+  .hero-desc { color: #cccccc; }
+  .hero-eyebrow-text { color: #888888; }
+  .hero-h1 .outline { -webkit-text-stroke: 2px rgba(255,255,255,0.75); }
+
+  .label { color: #888888; }
+  .label::after { background: #888888; }
+
+  /* 見出し — スマホは塗りつぶしに切り替え */
+  .h2 { color: #ffffff; -webkit-text-stroke: 0; }
+  .h2 .dim {
+    color: #ffffff;
+    -webkit-text-stroke: 0;
+    opacity: 1;
+    display: block;
+    border-left: 3px solid var(--line-green);
+    padding-left: 0.5rem;
+    margin-top: 0.3rem;
+  }
+  /* hero STUDIO アウトラインを塗りつぶしに */
+  .hero-h1 .outline {
+    color: #ffffff;
+    -webkit-text-stroke: 0;
+    opacity: 0.55;
+  }
+
+  /* セクションラベルをピル型に */
+  .label {
+    display: inline-flex;
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.18);
+    border-radius: 2rem;
+    padding: 0.3rem 0.9rem;
+    color: #ffffff;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.2rem;
+  }
+  .label::after { display: none; }
+
+  /* サービスカード */
+  .svc-glyph { color: rgba(255,255,255,0.6); }
+  .svc-n { color: #999999; }
+  .svc-title { color: #ffffff; font-size: 1.2rem; }
+  .svc-desc { color: #cccccc; }
+  .svc-price { color: #aaaaaa; border-color: rgba(255,255,255,0.25); }
+  .svc-card { background: #181818; }
+
+  /* イントロバンド */
+  .intro-num { color: rgba(255,255,255,0.35); }
+  .intro-stat-n { color: #f5f5f5; }
+  .intro-stat-l { color: #999999; }
+  .intro-txt { color: #cccccc; }
+  .intro-col { background: #131313; }
+
+  /* ティッカー */
+  .ticker { background: #161616; }
+  .ticker-word { color: rgba(255,255,255,0.6); }
+
+  /* フィーチャーストリップ */
+  .feat-t { color: #f5f5f5; }
+  .feat-d { color: #aaaaaa; }
+  .feat-item { background: #141414; }
+
+  /* マーキー */
+  .m-word { -webkit-text-stroke: 1px rgba(255,255,255,0.45); }
+  .m-word.fill { color: rgba(255,255,255,0.2); }
+
+  /* フロー */
+  .flow-n { color: var(--line-green); }
+  .flow-title { color: #ffffff; font-size: 1.05rem; font-weight: 500; }
+  .flow-desc { color: #cccccc; }
+
+  /* FAQ */
+  .faq-q { color: #ffffff; font-size: 0.92rem; font-weight: 500; }
+  .faq-a-in { color: #cccccc; }
+  .faq-plus { border-color: rgba(255,255,255,0.3); color: #ffffff; }
+
+  /* コンタクト */
+  .c-lbl { color: #888888; }
+  .c-val { color: #cccccc; }
+  .ch-btn { border-color: rgba(255,255,255,0.15); color: #f5f5f5; }
+  .ch-lbl { color: #aaaaaa; }
+  .fi, .fs, .ft { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); color: #f5f5f5; }
+  .fi::placeholder, .ft::placeholder { color: #777777; }
+  .form-label { color: #aaaaaa; }
+
+  /* フッター */
+  .foot-tagline { color: #aaaaaa; }
+  .foot-col-t { color: #888888; }
+  .foot-links a { color: #aaaaaa; }
+  .social-link { color: #aaaaaa; }
+  .foot-copy { color: rgba(255,255,255,0.4); }
+  .foot-legal a { color: rgba(255,255,255,0.35); }
+
+  /* LINE セクション */
+  .line-sec { background: #0d1f0d; }
+  .line-title { color: #ffffff; }
+  .line-desc { color: #cccccc; }
+  .lf-t { color: #ffffff; font-weight: 500; }
+  .lf-d { color: #bbbbbb; }
+  .line-feat { background: rgba(0,185,0,0.06); border-color: rgba(0,185,0,0.2); }
+
+  /* CTA バンド */
+  .cta-sub { color: #444444; }
+
+  /* セクション背景を交互に少し変えて境界を明確に */
+  #services { background: #111111; }
+  #flow { background: #0e0e0e; }
+  #faq { background: #111111; }
+  #contact { background: #0e0e0e; }
+}
+
+/* Floating LINE button for mobile */
+.mobile-line-fab {
+  display: none;
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.2rem;
+  z-index: 900;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--line-green);
+  color: white;
+  padding: 0.9rem 1.4rem;
+  border-radius: 3rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0,185,0,0.35);
+  animation: fabIn 0.5s 1.5s var(--ease) both;
+}
+@keyframes fabIn { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:none;} }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- MOBILE FLOATING LINE BUTTON -->
+<a href="https://lin.ee/uDcQF4v" target="_blank" rel="noopener" class="mobile-line-fab">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.037 2 11c0 2.983 1.555 5.638 3.987 7.337L5.1 21.5l3.598-1.895C9.732 19.858 10.852 20 12 20c5.523 0 10-4.037 10-9s-4.477-9-10-9z"/></svg>
+  LINE 無料相談
+</a>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">KURO</a>
+  <ul class="nav-links">
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#flow">制作の流れ</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">お問い合わせ</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://lin.ee/uDcQF4v" target="_blank" rel="noopener" class="nav-line">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.037 2 11c0 2.983 1.555 5.638 3.987 7.337L5.1 21.5l3.598-1.895C9.732 19.858 10.852 20 12 20c5.523 0 10-4.037 10-9s-4.477-9-10-9z"/></svg>
+      LINE で相談
+    </a>
+    <button class="hamburger" id="ham" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mNav">
+  <a href="#services" onclick="cNav()">SERVICES</a>
+  <a href="#flow" onclick="cNav()">PROCESS</a>
+  <a href="#faq" onclick="cNav()">FAQ</a>
+  <a href="#contact" onclick="cNav()">CONTACT</a>
+  <a href="https://lin.ee/uDcQF4v" target="_blank" rel="noopener" class="m-line" onclick="cNav()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.037 2 11c0 2.983 1.555 5.638 3.987 7.337L5.1 21.5l3.598-1.895C9.732 19.858 10.852 20 12 20c5.523 0 10-4.037 10-9s-4.477-9-10-9z"/></svg>
+    LINEで無料相談
+  </a>
+</div>
+
+<!-- HERO -->
+<section id="hero" style="min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 2rem 4rem;position:relative;overflow:hidden;max-width:100%;margin:0;">
+  <canvas id="heroCanvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+  <div class="hero-noise"></div>
+
+  <div class="hero-eyebrow">
+    <div class="hero-eyebrow-line"></div>
+    <span class="hero-eyebrow-text">WEB × AI × LINE — TOKYO BASED</span>
+  </div>
+  <h1 class="hero-h1">
+    <span class="filled">KURO</span><br>
+    <span class="outline">STUDIO</span>
+  </h1>
+  <div class="hero-sub-row">
+    <p class="hero-desc">ホームページを「作るだけ」で終わらせない。<br>AI・SNS・LINEを組み合わせ、<br>集客と売上に直結するWebを構築します。</p>
+    <div class="hero-btns">
+      <a href="https://lin.ee/uDcQF4v" target="_blank" rel="noopener" class="btn-line">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.037 2 11c0 2.983 1.555 5.638 3.987 7.337L5.1 21.5l3.598-1.895C9.732 19.858 10.852 20 12 20c5.523 0 10-4.037 10-9s-4.477-9-10-9z"/></svg>
+        LINEで無料相談
+      </a>
+      <a href="#contact" class="btn-white">お問い合わせ →</a>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <span class="scroll-txt">SCROLL</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-word">HOMEPAGE DESIGN</span><span class="ticker-dot">✦</span>
+    <span class="ticker-word">AI INTEGRATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-word">LINE AUTOMATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-word">SNS MANAGEMENT</span><span class="ticker-dot">✦</span>
+    <span class="ticker-word">SEO STRATEGY</span><span class="ticker-dot">✦</span>
+    <span class="ticker-word">BRAND IDENTITY</span><span class="ticker-dot">✦</span>
+    <span class="ticker-word">HOMEPAGE DESIGN</span><span class="ticker-dot">✦</span>
+    <span class="ticker-word">AI INTEGRATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-word">LINE AUTOMATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-word">SNS MANAGEMENT</span><span class="ticker-dot">✦</span>
+    <span class="ticker-word">SEO STRATEGY</span><span class="ticker-dot">✦</span>
+    <span class="ticker-word">BRAND IDENTITY</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<!-- INTRO BAND -->
+<div class="intro-band" style="border-top:0.5px solid rgba(255,255,255,0.07);border-bottom:0.5px solid rgba(255,255,255,0.07);">
+  <div class="intro-col reveal">
+    <div class="intro-num">01</div>
+    <div>
+      <div class="intro-stat-n">4</div>
+      <div class="intro-stat-l">SERVICES</div>
+    </div>
+    <p class="intro-txt">HP制作・AI導入・SNS運用・LINE自動化をワンストップで提供。</p>
+  </div>
+  <div class="intro-div"></div>
+  <div class="intro-col reveal d1">
+    <div class="intro-num">02</div>
+    <div>
+      <div class="intro-stat-n">2<span style="font-size:1.8rem;color:var(--gray-400);">営業日</span></div>
+      <div class="intro-stat-l">RESPONSE</div>
+    </div>
+    <p class="intro-txt">お問い合わせから2営業日以内に必ずご返信します。</p>
+  </div>
+  <div class="intro-div"></div>
+  <div class="intro-col reveal d2">
+    <div class="intro-num">03</div>
+    <div>
+      <div class="intro-stat-n">6<span style="font-size:1.8rem;color:var(--gray-400);">業種</span></div>
+      <div class="intro-stat-l">TARGET</div>
+    </div>
+    <p class="intro-txt">工務店・美容院・整体・ジム・飲食店・中小企業に特化。</p>
+  </div>
+</div>
+
+<!-- MARQUEE 1 -->
+<div class="marquee-sec">
+  <div class="marquee-track">
+    <span class="m-word">DIGITAL IMPACT</span><span class="m-word fill">✦</span>
+    <span class="m-word">AI POWERED</span><span class="m-word fill">✦</span>
+    <span class="m-word">LINE READY</span><span class="m-word fill">✦</span>
+    <span class="m-word">GROWTH FIRST</span><span class="m-word fill">✦</span>
+    <span class="m-word">DIGITAL IMPACT</span><span class="m-word fill">✦</span>
+    <span class="m-word">AI POWERED</span><span class="m-word fill">✦</span>
+    <span class="m-word">LINE READY</span><span class="m-word fill">✦</span>
+    <span class="m-word">GROWTH FIRST</span><span class="m-word fill">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="sec">
+  <span class="label reveal">02 — SERVICES</span>
+  <h2 class="h2 reveal">WHAT<br><span class="dim">WE DO.</span></h2>
+  <p class="reveal" style="color:var(--gray-400);font-size:0.85rem;max-width:500px;line-height:2;">制作して終わり、ではありません。集客・予約・問い合わせが自動化されるまで、一貫してサポートします。</p>
+
+  <div class="svc-grid reveal">
+    <div class="svc-card">
+      <div class="svc-glyph">WEB</div>
+      <span class="svc-n">SERVICE 01</span>
+      <div class="svc-title">ホームページ制作</div>
+      <div class="svc-desc">スマホファーストのデザインで、見た人が「問い合わせたくなる」Webサイトを構築。SEO対策・表示速度・Analytics設定まで一貫対応。</div>
+      <span class="svc-price">150,000円〜</span>
+      <span class="svc-arrow">↗</span>
+    </div>
+    <div class="svc-card">
+      <div class="svc-glyph">A.I.</div>
+      <span class="svc-n">SERVICE 02</span>
+      <div class="svc-title">AI導入支援</div>
+      <div class="svc-desc">ChatGPT・生成AIを業務に組み込み、問い合わせ対応・コンテンツ作成・データ分析を自動化。現場に合った導入設計を行います。</div>
+      <span class="svc-price">100,000円〜</span>
+      <span class="svc-arrow">↗</span>
+    </div>
+    <div class="svc-card">
+      <div class="svc-glyph">SNS</div>
+      <span class="svc-n">SERVICE 03</span>
+      <div class="svc-title">SNS運用代行</div>
+      <div class="svc-desc">Instagram・TikTok・X のコンテンツ企画から投稿・分析まで代行。フォロワーを顧客に変える戦略で集客力を高めます。</div>
+      <span class="svc-price">50,000円〜 / 月</span>
+      <span class="svc-arrow">↗</span>
+    </div>
+    <div class="svc-card">
+      <div class="svc-glyph">LINE</div>
+      <span class="svc-n">SERVICE 04</span>
+      <div class="svc-title">LINE自動化</div>
+      <div class="svc-desc">LINE公式アカウントの自動返信・予約受付・ステップ配信を構築。友達登録した瞬間から自動で関係を育て、売上が自動で伸びる仕組みを作ります。</div>
+      <span class="svc-price">80,000円〜</span>
+      <span class="svc-arrow">↗</span>
+    </div>
+  </div>
+
+  <div class="feat-strip reveal">
+    <div class="feat-item"><div class="feat-icon">📱</div><div class="feat-t">スマホファースト</div><div class="feat-d">全デバイス最適化。Googleモバイル基準クリア。</div></div>
+    <div class="feat-item"><div class="feat-icon">🔍</div><div class="feat-t">SEO内部対策</div><div class="feat-d">検索で見つかるサイト設計。構造化データ対応。</div></div>
+    <div class="feat-item"><div class="feat-icon">📊</div><div class="feat-t">月次レポート</div><div class="feat-d">アクセス・問い合わせ数を毎月可視化。</div></div>
+    <div class="feat-item"><div class="feat-icon">🛠</div><div class="feat-t">継続サポート</div><div class="feat-d">公開後も改善提案・運用サポートで伴走。</div></div>
+  </div>
+</section>
+
+<!-- LINE SECTION -->
+<div class="line-sec">
+  <div class="line-inner">
+    <div class="reveal">
+      <span class="line-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="#00B900"><path d="M12 2C6.477 2 2 6.037 2 11c0 2.983 1.555 5.638 3.987 7.337L5.1 21.5l3.598-1.895C9.732 19.858 10.852 20 12 20c5.523 0 10-4.037 10-9s-4.477-9-10-9z"/></svg>
+        LINE OFFICIAL ACCOUNT
+      </span>
+      <h2 class="line-title">LINE<br>友達登録で<br>無料相談</h2>
+      <p class="line-desc">LINEを友達追加するだけで、すぐに相談できます。<br>営業時間外でも自動応答で一次対応。<br>お気軽にメッセージを送ってください。</p>
+      <a href="https://lin.ee/uDcQF4v" target="_blank" rel="noopener" class="btn-line-big">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.037 2 11c0 2.983 1.555 5.638 3.987 7.337L5.1 21.5l3.598-1.895C9.732 19.858 10.852 20 12 20c5.523 0 10-4.037 10-9s-4.477-9-10-9z"/></svg>
+        LINE で友達追加
+      </a>
+      <div class="line-feats">
+        <div class="line-feat"><span class="lf-icon">⚡</span><div><div class="lf-t">24時間 自動応答</div><div class="lf-d">夜中でも休日でも、メッセージに自動でお返事します。</div></div></div>
+        <div class="line-feat"><span class="lf-icon">🎁</span><div><div class="lf-t">友達追加で無料サイト診断</div><div class="lf-d">現在のホームページの課題を無料で診断してお伝えします。</div></div></div>
+        <div class="line-feat"><span class="lf-icon">💬</span><div><div class="lf-t">気軽にテキストで相談</div><div class="lf-d">電話が苦手な方も、LINEなら気軽に話しかけてください。</div></div></div>
+      </div>
+    </div>
+    <div class="line-visual reveal d1">
+      <div class="phone-mock">
+        <div class="phone-hdr">
+          <div class="phone-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="#00B900"><path d="M12 2C6.477 2 2 6.037 2 11c0 2.983 1.555 5.638 3.987 7.337L5.1 21.5l3.598-1.895C9.732 19.858 10.852 20 12 20c5.523 0 10-4.037 10-9s-4.477-9-10-9z"/></svg></div>
+          <span class="phone-nm">KURO STUDIO</span>
+        </div>
+        <div class="msgs">
+          <div class="msg">友達追加ありがとうございます🎉</div>
+          <div class="msg">無料サイト診断をお送りします。URLを教えてください。</div>
+          <div class="msg">お気軽にご相談ください😊</div>
+          <div class="msg-out">ホームページを<br>リニューアルしたいです</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE 2 -->
+<div class="marquee-sec">
+  <div class="marquee-track rev">
+    <span class="m-word">工務店</span><span class="m-word fill">✦</span>
+    <span class="m-word">美容院</span><span class="m-word fill">✦</span>
+    <span class="m-word">整体院</span><span class="m-word fill">✦</span>
+    <span class="m-word">ジム</span><span class="m-word fill">✦</span>
+    <span class="m-word">飲食店</span><span class="m-word fill">✦</span>
+    <span class="m-word">中小企業</span><span class="m-word fill">✦</span>
+    <span class="m-word">工務店</span><span class="m-word fill">✦</span>
+    <span class="m-word">美容院</span><span class="m-word fill">✦</span>
+    <span class="m-word">整体院</span><span class="m-word fill">✦</span>
+    <span class="m-word">ジム</span><span class="m-word fill">✦</span>
+    <span class="m-word">飲食店</span><span class="m-word fill">✦</span>
+    <span class="m-word">中小企業</span><span class="m-word fill">✦</span>
+  </div>
+</div>
+
+<!-- FLOW -->
+<section id="flow" class="sec">
+  <span class="label reveal">03 — PROCESS</span>
+  <h2 class="h2 reveal">HOW WE<br><span class="dim">WORK.</span></h2>
+  <div class="flow-list">
+    <div class="flow-item reveal">
+      <span class="flow-n">01</span>
+      <div><div class="flow-title">ヒアリング・無料相談</div><div class="flow-desc">オンラインで30〜60分のヒアリング。現在の課題・ターゲット・ご予算をお聞きします。LINEやメールでの事前相談も歓迎です。費用は一切かかりません。</div></div>
+      <span class="flow-dur">1〜3日</span>
+    </div>
+    <div class="flow-item reveal">
+      <span class="flow-n">02</span>
+      <div><div class="flow-title">戦略提案・お見積り</div><div class="flow-desc">競合分析・キーワード設計をもとに戦略を提案。費用・スケジュールを明示したお見積りをご提示します。</div></div>
+      <span class="flow-dur">3〜5日</span>
+    </div>
+    <div class="flow-item reveal">
+      <span class="flow-n">03</span>
+      <div><div class="flow-title">デザイン・制作</div><div class="flow-desc">デザインカンプ → ご確認・修正 → コーディングの順に進行。進捗は専用チャットで毎週ご報告します。</div></div>
+      <span class="flow-dur">3〜4週間</span>
+    </div>
+    <div class="flow-item reveal">
+      <span class="flow-n">04</span>
+      <div><div class="flow-title">公開・初期設定</div><div class="flow-desc">サーバー・SSL・Analytics・Search Console設定まで対応。インデックス申請も実施します。</div></div>
+      <span class="flow-dur">1〜2日</span>
+    </div>
+    <div class="flow-item reveal" style="border-bottom:none;">
+      <span class="flow-n">05</span>
+      <div><div class="flow-title">運用・継続改善</div><div class="flow-desc">公開後が本番です。アクセス解析をもとに月1回の改善提案を実施。成長に合わせて機能を拡張します。</div></div>
+      <span class="flow-dur">継続</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="cta-inner">
+    <div class="cta-ey">FREE CONSULTATION</div>
+    <h2 class="cta-h2">まず、<br>話してみてください。</h2>
+    <p class="cta-sub">「何から始めればいいかわからない」という段階でも大丈夫です。<br>現状のWebサイト診断・改善提案・お見積りは、すべて無料です。</p>
+    <div class="cta-btns">
+      <a href="https://lin.ee/uDcQF4v" target="_blank" rel="noopener" class="btn-line-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.037 2 11c0 2.983 1.555 5.638 3.987 7.337L5.1 21.5l3.598-1.895C9.732 19.858 10.852 20 12 20c5.523 0 10-4.037 10-9s-4.477-9-10-9z"/></svg>
+        LINEで無料相談
+      </a>
+      <a href="#contact" class="btn-dark">フォームで問い合わせる</a>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section id="faq" class="sec">
+  <span class="label reveal">04 — FAQ</span>
+  <h2 class="h2 reveal">FAQ<br><span class="dim">Q&A.</span></h2>
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <button class="faq-q">費用はいくらからですか？<span class="faq-plus">+</span></button>
+      <div class="faq-a"><div class="faq-a-in">ホームページ制作は150,000円〜、AI導入支援は100,000円〜、SNS運用代行は月額50,000円〜、LINE自動化は80,000円〜が目安です。規模・要件に応じて柔軟にご提案しますので、まずは無料相談へどうぞ。</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">PCやWebの知識がなくても大丈夫ですか？<span class="faq-plus">+</span></button>
+      <div class="faq-a"><div class="faq-a-in">まったく問題ありません。専門用語を使わずわかりやすくご説明し、公開後の操作方法も丁寧にレクチャーします。文章や写真の差し替えはスマホからも簡単に行えるWordPressを標準採用しています。</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">既存サイトのリニューアルにも対応できますか？<span class="faq-plus">+</span></button>
+      <div class="faq-a"><div class="faq-a-in">対応可能です。現在のSEO資産（検索順位・被リンク等）を引き継ぎながらリニューアルする方法が得意です。現状サイトの無料診断もお気軽にご依頼ください。</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">制作期間はどのくらいかかりますか？<span class="faq-plus">+</span></button>
+      <div class="faq-a"><div class="faq-a-in">標準的なホームページ制作で4〜6週間が目安です。ページ数・機能の複雑さによって前後します。急ぎの場合は特急プランもご相談ください。</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">地方（東京以外）でも依頼できますか？<span class="faq-plus">+</span></button>
+      <div class="faq-a"><div class="faq-a-in">全国対応可能です。ヒアリングから打ち合わせまでZoom・LINEなどオンラインで対応します。全国各地からのご依頼を歓迎しています。</div></div>
+    </div>
+    <div class="faq-item" style="border-bottom:none;">
+      <button class="faq-q">LINEで相談するとしつこい営業はありますか？<span class="faq-plus">+</span></button>
+      <div class="faq-a"><div class="faq-a-in">ご安心ください。こちらから無理に営業したり、断った後に連絡し続けることは一切ありません。まずは気軽に相談いただき、ご納得いただけた場合のみご依頼ください。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="rule"></div>
+<section id="contact" class="sec">
+  <span class="label reveal">05 — CONTACT</span>
+  <h2 class="h2 reveal">GET IN<br><span class="dim">TOUCH.</span></h2>
+  <div class="contact-grid reveal">
+    <div>
+      <div class="c-block"><span class="c-lbl">STUDIO</span><div class="c-val">KURO STUDIO</div></div>
+      <div class="c-block"><span class="c-lbl">EMAIL</span><div class="c-val">kuro.studio21@gmail.com</div></div>
+      <div class="c-block"><span class="c-lbl">RESPONSE</span><div class="c-val">2営業日以内にご返信</div></div>
+      <div class="ch-list">
+        <a href="https://lin.ee/uDcQF4v" target="_blank" rel="noopener" class="ch-btn line-ch">
+          <span class="ch-icon">💬</span>
+          <div><div style="font-size:0.82rem;font-weight:500;">LINE で相談する</div><div class="ch-lbl">一番早く返信できます</div></div>
+          <span style="margin-left:auto;font-size:0.7rem;color:var(--line-green);">→</span>
+        </a>
+        <a href="https://www.instagram.com/kuro.studio_21" target="_blank" rel="noopener" class="ch-btn">
+          <span class="ch-icon">📸</span>
+          <div><div style="font-size:0.82rem;font-weight:500;">Instagram をフォロー</div><div class="ch-lbl">@kuro.studio_21</div></div>
+          <span style="margin-left:auto;font-size:0.7rem;color:var(--gray-600);">→</span>
+        </a>
+        <a href="mailto:kuro.studio21@gmail.com" class="ch-btn">
+          <span class="ch-icon">✉️</span>
+          <div><div style="font-size:0.82rem;font-weight:500;">メールで問い合わせ</div><div class="ch-lbl">kuro.studio21@gmail.com</div></div>
+          <span style="margin-left:auto;font-size:0.7rem;color:var(--gray-600);">→</span>
+        </a>
+      </div>
+    </div>
+    <form onsubmit="handleForm(event)">
+      <div class="form-group"><label class="form-label">お名前 *</label><input type="text" class="fi" placeholder="山田 太郎" required></div>
+      <div class="form-group"><label class="form-label">会社名・店舗名</label><input type="text" class="fi" placeholder="〇〇工務店 / △△美容室"></div>
+      <div class="form-group"><label class="form-label">メールアドレス *</label><input type="email" class="fi" placeholder="your@email.com" required></div>
+      <div class="form-group">
+        <label class="form-label">業種</label>
+        <select class="fs"><option value="">選択してください</option><option>工務店・建設業</option><option>美容院・ヘアサロン</option><option>整体・整骨院</option><option>ジム・フィットネス</option><option>飲食店・カフェ</option><option>その他中小企業</option></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ご相談内容 *</label>
+        <select class="fs" required><option value="">選択してください</option><option>ホームページ制作・リニューアル</option><option>AI導入支援</option><option>SNS運用代行</option><option>LINE自動化</option><option>まとめてご相談したい</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">メッセージ</label><textarea class="ft" placeholder="お悩みや実現したいことをお気軽にご記入ください。"></textarea></div>
+      <button type="submit" class="form-submit" id="subBtn">送信する</button>
+      <p style="font-size:0.68rem;color:var(--gray-600);margin-top:1rem;text-align:center;line-height:1.7;">送信情報はお問い合わせへの返信のみに使用します。</p>
+      <div id="formOk" style="display:none;margin-top:1.5rem;padding:1.2rem;border:0.5px solid rgba(255,255,255,0.15);border-radius:6px;text-align:center;font-size:0.82rem;color:var(--gray-400);">✓ 送信完了。2営業日以内にご連絡します。</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-in">
+    <span class="foot-logo">KURO STUDIO</span>
+    <div class="foot-top">
+      <div><p class="foot-tagline">中小企業・工務店・美容院・飲食店の<br>「売上につながるWeb」を作る。<br>AI・SNS・LINEを組み合わせた<br>トータルデジタルパートナー。</p></div>
+      <div>
+        <span class="foot-col-t">SERVICES</span>
+        <ul class="foot-links"><li><a href="#services">ホームページ制作</a></li><li><a href="#services">AI導入支援</a></li><li><a href="#services">SNS運用代行</a></li><li><a href="#services">LINE自動化</a></li></ul>
+      </div>
+      <div>
+        <span class="foot-col-t">COMPANY</span>
+        <ul class="foot-links"><li><a href="#flow">制作の流れ</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#contact">お問い合わせ</a></li></ul>
+      </div>
+      <div>
+        <span class="foot-col-t">SOCIAL</span>
+        <div class="social-links">
+          <a href="https://lin.ee/uDcQF4v" target="_blank" rel="noopener" class="social-link"><span>💬</span> LINE 公式</a>
+          <a href="https://www.instagram.com/kuro.studio_21" target="_blank" rel="noopener" class="social-link"><span>📸</span> @kuro.studio_21</a>
+          <a href="mailto:kuro.studio21@gmail.com" class="social-link"><span>✉️</span> kuro.studio21@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-copy">© 2025 KURO STUDIO. All rights reserved.</span>
+      <div class="foot-legal"><a href="#">PRIVACY POLICY</a><a href="#">TERMS</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cur = document.getElementById('cursor');
+document.addEventListener('mousemove', e => { cur.style.left = e.clientX+'px'; cur.style.top = e.clientY+'px'; });
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('expand'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('expand'));
+});
+
+// HERO CANVAS
+const cv = document.getElementById('heroCanvas');
+const cx = cv.getContext('2d');
+let W, H;
+function rsz() { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; }
+rsz(); window.addEventListener('resize', rsz);
+const pts = Array.from({length:55},()=>({ x:Math.random()*2000, y:Math.random()*1200, vx:(Math.random()-.5)*.25, vy:(Math.random()-.5)*.25, r:Math.random()*1.4+.4, a:Math.random()*.35+.04 }));
+const lns = Array.from({length:6},()=>({ y:Math.random()*1200, vy:(Math.random()-.5)*.35, a:Math.random()*.025+.008 }));
+function draw() {
+  cx.clearRect(0,0,W,H);
+  pts.forEach(p => {
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=W; if(p.x>W)p.x=0; if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+    cx.beginPath(); cx.arc(p.x*W/2000,p.y*H/1200,p.r,0,Math.PI*2);
+    cx.fillStyle=`rgba(255,255,255,${p.a})`; cx.fill();
+  });
+  lns.forEach(l => {
+    l.y+=l.vy; if(l.y<-50)l.y=H+50; if(l.y>H+50)l.y=-50;
+    cx.beginPath(); cx.moveTo(0,l.y); cx.lineTo(W,l.y);
+    cx.strokeStyle=`rgba(255,255,255,${l.a})`; cx.lineWidth=.5; cx.stroke();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+// NAV
+const ham = document.getElementById('ham');
+const mNav = document.getElementById('mNav');
+ham.addEventListener('click', () => { ham.classList.toggle('open'); mNav.classList.toggle('open'); });
+function cNav() { ham.classList.remove('open'); mNav.classList.remove('open'); }
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').style.background = window.scrollY>60 ? 'rgba(8,8,8,0.97)' : 'rgba(8,8,8,0.82)';
+});
+
+// REVEAL
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('vis'); obs.unobserve(e.target);} });
+}, { threshold:0.08, rootMargin:'0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!open) item.classList.add('open');
+  });
+});
+
+// FORM
+function handleForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('subBtn');
+  btn.textContent='送信中...'; btn.disabled=true;
+  setTimeout(() => { document.getElementById('formOk').style.display='block'; btn.style.display='none'; }, 900);
+}
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>
